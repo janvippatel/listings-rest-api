@@ -14,9 +14,9 @@ app.get('/', (req, res) => {
     res.json({ message: 'API Listening' });
 });
 
-app.listen(HTTP_PORT, () => {
-    console.log(`Server is running on port ${HTTP_PORT}`);
-});
+// app.listen(HTTP_PORT, () => {
+//     console.log(`Server is running on port ${HTTP_PORT}`);
+// });
 
 
 
@@ -45,7 +45,7 @@ app.post('/api/listings', async (req, res) => {
 app.get('/api/listings', async (req, res) => {
     const { page, perPage, name } = req.query;
     try {
-        const listings = await db.getAllListing(page, perPage, name);
+        const listings = await db.getAllListings(page, perPage, name);
         res.json(listings);
     } catch (err) {
         res.status(500).json({ error: err.message });
@@ -56,8 +56,8 @@ app.get('/api/listings', async (req, res) => {
 app.get('/api/listings/:id', async (req, res) => {
     try {
         const listing = await db.getListingById(req.params.id);
-        if (listing) res.json(listing);
-        else res.status(404).json({ error: 'Listing not found' });
+        // if (listing) res.json(listing);
+        // else res.status(404).json({ error: 'Listing not found' });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
