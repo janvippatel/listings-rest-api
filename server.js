@@ -56,8 +56,8 @@ app.get('/api/listings', async (req, res) => {
 app.get('/api/listings/:id', async (req, res) => {
     try {
         const listing = await db.getListingById(req.params.id);
-        // if (listing) res.json(listing);
-        // else res.status(404).json({ error: 'Listing not found' });
+        if (listing) res.json(listing);
+        else res.status(404).json({ error: 'Listing not found' });
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
