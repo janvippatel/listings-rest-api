@@ -3,17 +3,14 @@
   "builds": [
     {
       "src": "server.js",
-      "use": "@vercel/node"
+      "use": "@vercel/node",
+      "config": { "includeFiles": ["dist/*", "public/*"] }
     }
   ],
   "routes": [
     {
-      "src": "/api/(.*)",
-      "dest": "/server.js"
+      "src": "/(.*)",
+      "dest": "server.js"
     }
-  ],
-  "env": {
-    "MONGODB_CONN_STRING": "mongodb+srv://jppatel48:beux7EcjCNgHkWgF@cluster0.7jtwe.mongodb.net/sample_airbnb?retryWrites=true&w=majority&appName=Cluster0",
-    "PORT": "8080"
-  }
+  ]
 }
